@@ -1,0 +1,35 @@
+package com.example.loginpage; // Replace with your package name
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class HomeActivity extends AppCompatActivity {
+
+    TextView tvWelcome;
+    Button btnLogout;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_home);
+
+        tvWelcome = findViewById(R.id.tvWelcome);
+        btnLogout = findViewById(R.id.btnLogout);
+
+        // Retrieve username passed from MainActivity
+        String user = getIntent().getStringExtra("USERNAME");
+        if (user != null) {
+            tvWelcome.setText("Welcome, " + user + "!");
+        }
+
+        // Redirect back to Login page on Logout
+        btnLogout.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, MainActivity.class);
+            startActivity(intent);
+            finish();
+        });
+    }
+}
