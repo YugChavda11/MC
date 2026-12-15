@@ -1,0 +1,26 @@
+
+package com.example.gridview;
+
+import android.os.Bundle;
+import android.widget.GridView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    GridView gridView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(
+                getWindow(), true
+        );
+        setContentView(R.layout.activity_main);
+
+        gridView = findViewById(R.id.gridview);
+
+        ImageAdapter adapter = new ImageAdapter(this);
+        gridView.setAdapter(adapter);
+    }
+}
