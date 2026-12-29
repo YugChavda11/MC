@@ -1,0 +1,35 @@
+package com.yc.videoview;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.VideoView;
+import android.widget.MediaController;
+import android.net.Uri;
+import android.os.Environment;
+import android.widget.Toast;
+import java.io.File;
+
+public class MainActivity extends Activity {
+
+    VideoView videoView;
+    MediaController mediaController;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        videoView = findViewById(R.id.videoView);
+
+        String url ="";
+        String uriPath = "android.resource://"+getPackageName()+"/"+R.raw.data;
+        Uri uri = Uri.parse(uriPath);
+        videoView.setVideoPath(uriPath);
+        MediaController mediaController = new MediaController(this);
+        mediaController.setAnchorView(videoView);
+        mediaController.setMediaPlayer(videoView);
+        videoView.setMediaController(mediaController);
+        videoView.start();
+
+    }
+}
